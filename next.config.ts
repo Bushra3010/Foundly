@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -6,10 +7,13 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
-const nextConfig: NextConfig = {
+const nextConfig = (phase: string): NextConfig => ({
   // Embedded Postgres for local development ships WASM and must not be bundled.
   serverExternalPackages: ["@electric-sql/pglite"],
   turbopack: {
+    // Production builds swap the embedded dev database for a stub (production uses DATABASE_URL),
+    // so PGlite's WASM stays out of the server bundle: a Cloudflare Worker has a size limit.
+    resolveAlias: phase === PHASE_PRODUCTION_BUILD ? { "@/db/pglite": "./src/db/pglite-stub.ts" } : {},
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
@@ -39,6 +43,6 @@ const nextConfig: NextConfig = {
       { source: "/app/:path*", headers: [{ key: "X-Frame-Options", value: "DENY" }] },
     ];
   },
-};
+});
 
 export default nextConfig;

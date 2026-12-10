@@ -1,0 +1,15 @@
+# Cloudflare Workers static assets: headers for files served straight from public/ (the Worker
+# doesn't run for them, so next.config.ts headers() don't apply). Keep in step with next.config.ts.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Build output has content-hashed names, so browsers can keep it for a year and never re-ask.
+# (Workers assets default to max-age=0, which costs a round trip per file on every page load.)
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/demos/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: SAMEORIGIN

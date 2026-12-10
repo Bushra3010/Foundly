@@ -48,3 +48,8 @@ next-env.d.ts
 # Private documents and scratch files (never push: repo is public)
 /output/
 /tmp/
+
+# Cloudflare (OpenNext build output, local wrangler state)
+/.open-next/
+/.wrangler/
+.dev.vars*
