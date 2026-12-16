@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { AI_CRAWLERS } from "@/lib/geo";
 
-const PRIVATE = ["/app", "/admin", "/onboarding", "/auth", "/login", "/signup", "/forgot-password", "/reset-password", "/api"];
+// /demos/ holds static copies of client projects (already noindex). Some contain links that build
+// endless URLs (/vendors/_/_/...), and crawlers were spending ~95% of daily requests there.
+const PRIVATE = ["/app", "/admin", "/onboarding", "/auth", "/login", "/signup", "/forgot-password", "/reset-password", "/api", "/demos/"];
 
 export default function robots(): MetadataRoute.Robots {
   const base = process.env.APP_URL ?? "http://localhost:3000";

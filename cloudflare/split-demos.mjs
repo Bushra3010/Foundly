@@ -10,6 +10,8 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "public", "demos");
 const OUT = path.join(ROOT, ".open-next");
 const GROUPS = 2; // Keep in step with the DEMOS_n service bindings in wrangler.jsonc.
+const DEMO_ZONE = "foundly.co.in";
+const DEMO_HOST = "foundly.co.in"; // www and workers.dev still reach demos via the main Worker.
 const MAX_FILES = 19_000; // Headroom under Cloudflare's 20,000.
 
 function countFiles(dir) {
@@ -71,6 +73,14 @@ for (const g of groups) {
         compatibility_date: "2026-12-01",
         assets: { directory: "./assets", html_handling: "auto-trailing-slash", not_found_handling: "none" },
         workers_dev: false,
+        // Serve each demo straight from this assets-only Worker. Static asset requests are free and
+        // don't count toward the Workers daily request limit, whereas going through the main
+        // Worker's /demos forwarding costs one billed request per file (crawlers fetch thousands).
+        // Routes run in front of the main Worker's custom domain; its forwarding stays as a fallback.
+        routes: g.projects.flatMap((p) => [
+          { pattern: `${DEMO_HOST}/demos/${p}`, zone_name: DEMO_ZONE },
+          { pattern: `${DEMO_HOST}/demos/${p}/*`, zone_name: DEMO_ZONE },
+        ]),
       },
       null,
       2,
