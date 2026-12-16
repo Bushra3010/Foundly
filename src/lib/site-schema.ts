@@ -33,6 +33,13 @@ export const COMPANY = {
   whatsapp: "917566066503",
   email: "support@foundly.co.in",
   address: "801, C Wing, Phase 2, Shubhshree Residency, Near Akurdi Chowk, Akurdi, Pune, Maharashtra 411035, India",
+  /** Government of India MSME (Udyam) registration, from the Udyam Registration Certificate. */
+  msme: {
+    udyam: "UDYAM-MH-19-0368539",
+    category: "Micro enterprise",
+    registeredOn: "2025-07-18",
+    verifyUrl: "https://udyamregistration.gov.in",
+  },
   /** Foundly's own profiles on other sites. Keep in line with docs/listings-kit.md; add each new listing here once it is live. */
   profiles: [
     { name: "Clutch", url: "https://clutch.co/profile/foundly" },
@@ -57,6 +64,7 @@ export function organizationLd() {
     email: COMPANY.email,
     telephone: TELEPHONE,
     foundingDate: COMPANY.founded,
+    identifier: { "@type": "PropertyValue", propertyID: "Udyam Registration Number (MSME, Government of India)", value: COMPANY.msme.udyam },
     founder: COMPANY.founders.map((name) => ({ "@type": "Person", name })),
     numberOfEmployees: { "@type": "QuantitativeValue", value: 2 },
     sameAs: SAME_AS,

@@ -49,6 +49,7 @@ export default function AboutPage() {
             <p>Foundly was founded in {COMPANY.founded} in Pune, India, by {COMPANY.founders.join(" and ")}.</p>
             <ul>
               <li><strong>Office:</strong> {COMPANY.address}</li>
+              <li><strong>MSME registered:</strong> Udyam Registration No. {COMPANY.msme.udyam} ({COMPANY.msme.category}, Ministry of MSME, Government of India). <a href={COMPANY.msme.verifyUrl} rel="noopener">Verify on the Udyam portal</a></li>
               <li><strong>Email:</strong> <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
               <li><strong>Phone:</strong> <a href={`tel:${COMPANY.telephone.replace(/-/g, "")}`}>{COMPANY.telephoneDisplay}</a></li>
               <li><strong>Elsewhere:</strong> {COMPANY.profiles.map((p, i) => <span key={p.url}>{i > 0 && ", "}<a href={p.url} rel="noopener">{p.name}</a></span>)}</li>

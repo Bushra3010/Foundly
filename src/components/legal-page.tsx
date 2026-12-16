@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { LandingFooter, LandingHeader } from "./landing-chrome";
+import { COMPANY } from "@/lib/site-schema";
 import "@/app/landing.css";
 import "@/app/landing-v2.css";
 import "@/app/legal.css";
@@ -12,6 +13,7 @@ export function LegalContact() {
     <dl className="legal-contact">
       <div><dt>Service</dt><dd>Foundly</dd></div>
       <div><dt>Legal operator</dt><dd>Foundly</dd></div>
+      <div><dt>MSME (Udyam) registration</dt><dd>{COMPANY.msme.udyam}, {COMPANY.msme.category}, Ministry of MSME, Government of India</dd></div>
       <div><dt>Business address</dt><dd>801, C Wing, Phase 2, Shubhshree Residency, Near Akurdi Chowk, Pune, Maharashtra, India.</dd></div>
       <div><dt>Support and refund requests</dt><dd><a href="mailto:support@foundly.co.in">support@foundly.co.in</a></dd></div>
       <div><dt>Privacy requests</dt><dd><a href="mailto:privacy@foundly.co.in">privacy@foundly.co.in</a></dd></div>

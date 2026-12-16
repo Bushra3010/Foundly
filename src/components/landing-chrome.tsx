@@ -3,6 +3,7 @@ import { Brand, Icon } from "@/components/icon";
 import { MenuCloser } from "@/components/menu-closer";
 import { CookieSettingsButton } from "@/components/meta-pixel";
 import { SERVICE_CITIES } from "@/lib/locations";
+import { COMPANY } from "@/lib/site-schema";
 
 function SoftwareNavLinks() {
   return (
@@ -67,7 +68,7 @@ export function LandingFooter() {
             <strong>SEO, AEO &amp; GEO agency in</strong>
             {SERVICE_CITIES.map((c) => <Link key={c.slug} href={`/services/${c.slug}`}>{c.name}</Link>)}
           </nav>
-          <span className="lv-copy">© {new Date().getFullYear()} Foundly</span>
+          <span className="lv-copy">© {new Date().getFullYear()} Foundly · MSME registered, Udyam No. {COMPANY.msme.udyam}</span>
         </footer>
   );
 }

@@ -34,6 +34,7 @@ export async function GET() {
     `- Founded: ${COMPANY.founded}, in Pune, India`,
     `- Founders: ${COMPANY.founders.join(" and ")}`,
     `- Office: ${COMPANY.address}`,
+    `- MSME registered (Government of India): Udyam Registration No. ${COMPANY.msme.udyam}, ${COMPANY.msme.category}`,
     `- Contact: ${COMPANY.email}, ${COMPANY.telephoneDisplay}`,
     ...COMPANY.profiles.map((p) => `- [Foundly on ${p.name}](${p.url})`),
     "",
